@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d1c">
+<meta name="description" content="BAHH ERP — gestão financeira integrada à sua planilha Google. Jairo da Silva.">
+<title>BAHH ERP</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"></div>
+
+<section id="tela-login" class="login" hidden>
+  <div class="g login-card">
+    <div class="marca"><div class="logo">B</div><div><strong>BAHH ERP</strong><small>Gestão financeira</small></div></div>
+    <h1>Seu sistema financeiro, ligado à sua planilha.</h1>
+    <p>Entre com sua conta Google. O BAHH ERP cria a planilha <b>BAHH ERP — Meus dados</b> no seu Drive e acessa apenas os arquivos que ele mesmo criar.</p>
+    <button id="btn-entrar" class="btn primario grande" type="button">Entrar com Google</button>
+    <button id="btn-demo" class="btn fantasma grande" type="button">Ver demonstração</button>
+    <p id="login-erro" class="erro" role="alert"></p>
+    <footer>Jairo da Silva · <a href="mailto:jairo@bahh.in">jairo@bahh.in</a></footer>
+  </div>
+</section>
+
+<div id="app" class="app" hidden>
+  <aside class="g lateral" aria-label="Menu">
+    <div class="marca"><div class="logo">B</div><div><strong>BAHH ERP</strong><small>Gestão financeira</small></div></div>
+    <nav class="menu" aria-label="Módulos">
+      <span class="rotulo">MÓDULOS</span>
+      <a href="#/inicio" data-v="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Finanças Pessoais</a>
+      <a href="#/lancamentos" data-v="lancamentos" class="sub">Lançamentos</a>
+      <a href="#/orcamento" data-v="orcamento" class="sub">Orçamento</a>
+      <a href="#/analise" data-v="analise" class="sub">Análise</a>
+      <a href="#/negocios" data-v="negocios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Negócios</a>
+      <a href="#/fluxo" data-v="fluxo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Fluxo de Caixa</a>
+      <a href="#/precificacao" data-v="precificacao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Precificação</a>
+      <a href="#/dashboard" data-v="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard Gerencial</a>
+    </nav>
+    <div class="sync-card">
+      <div class="sync"><span id="sync-ponto" class="ponto"></span><span id="sync-texto">Conectando…</span></div>
+      <a id="link-planilha" href="#" target="_blank" rel="noopener">Abrir planilha</a>
+    </div>
+  </aside>
+
+  <main class="conteudo">
+    <header class="g topo">
+      <div class="titulo"><small id="trilha">Finanças Pessoais</small><h1 id="titulo">Visão geral</h1></div>
+      <label class="campo-mes"><span class="sr">Mês</span><input id="mes" type="month"></label>
+      <button id="btn-novo" class="btn primario" type="button">+ Novo lançamento</button>
+      <div class="usuario">
+        <button id="btn-usuario" class="avatar" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Conta">JS</button>
+        <div id="menu-usuario" class="g menu-usuario" hidden>
+          <strong id="usuario-nome"></strong><small id="usuario-email"></small>
+          <button id="btn-sair" class="btn fantasma" type="button">Sair</button>
+        </div>
+      </div>
+    </header>
+    <div id="aviso" class="aviso" role="status" hidden></div>
+    <div id="vista" class="vista" tabindex="-1"></div>
+  </main>
+
+  <nav class="g inferior" aria-label="Navegação">
+    <a href="#/inicio" data-v="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+    <a href="#/lancamentos" data-v="lancamentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Lançamentos</a>
+    <button id="btn-novo-m" class="mais" type="button" aria-label="Novo lançamento">+</button>
+    <a href="#/orcamento" data-v="orcamento"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>Orçamento</a>
+    <a href="#/analise" data-v="analise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Análise</a>
+  </nav>
+</div>
+
+<div id="gaveta-fundo" class="gaveta-fundo" hidden></div>
+<aside id="gaveta" class="g gaveta" role="dialog" aria-modal="true" aria-labelledby="gaveta-titulo" hidden>
+  <form id="form-lanc" novalidate>
+    <div class="gaveta-topo"><h2 id="gaveta-titulo">Novo lançamento</h2><button type="button" class="btn icone" id="gaveta-fechar" aria-label="Fechar">×</button></div>
+    <label>Descrição<input id="f-desc" maxlength="120" required autocomplete="off"></label>
+    <div class="duas">
+      <label>Data<input id="f-data" inputmode="numeric" placeholder="dd/mm/aaaa" maxlength="10" required></label>
+      <label>Valor<input id="f-valor" inputmode="numeric" placeholder="R$ 0,00" required class="dir"></label>
+    </div>
+    <fieldset><legend>Grupo</legend><div id="f-grupos" class="grupos"></div></fieldset>
+    <p id="f-info" class="info"></p>
+    <p id="f-erro" class="erro" role="alert"></p>
+    <div class="acoes-form">
+      <button type="button" id="f-excluir" class="btn perigo">Excluir</button>
+      <span class="espaco"></span>
+      <button type="button" id="f-cancelar" class="btn fantasma">Cancelar</button>
+      <button type="submit" id="f-salvar" class="btn primario">Salvar</button>
+    </div>
+  </form>
+</aside>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

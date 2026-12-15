@@ -1,0 +1,11 @@
+{
+  "name": "BAHH ERP",
+  "short_name": "BAHH ERP",
+  "description": "Gestão financeira integrada à sua planilha Google.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070d1c",
+  "theme_color": "#070d1c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
